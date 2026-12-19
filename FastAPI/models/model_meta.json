@@ -1,0 +1,33 @@
+{
+  "model_name": "YOLOv11s Groin Damage Detector",
+  "dataset_url": "https://universe.roboflow.com/20muhammads-workspace/groin/dataset/1",
+  "onnx_file": "groin_yolo11s.onnx",
+  "imgsz": 512,
+  "num_classes": 2,
+  "class_names": [
+    "rusak",
+    "tidak rusak"
+  ],
+  "default_conf_threshold": 0.25,
+  "default_iou_threshold": 0.45,
+  "training_config": {
+    "base_model": "yolo11s.pt",
+    "optimizer": "AdamW",
+    "epochs_max": 300,
+    "patience": 50,
+    "augmentations": {
+      "brightness_hsv_v": 0.45,
+      "rotation_degrees": 25.0,
+      "fliplr": 0.5,
+      "flipud": 0.2,
+      "mosaic": 1.0,
+      "mixup": 0.1
+    }
+  },
+  "validation_metrics_onnx": {
+    "precision": 0.6385,
+    "recall": 0.625,
+    "mAP50": 0.5815,
+    "mAP50_95": 0.2837
+  }
+}
